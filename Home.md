@@ -7,7 +7,7 @@
 ### Command line tool
 Command line tool accepts following arguments:
 - `--mode modeName` selects the mode in which tool is run (either `online` or `offline`) offline mode means that data is read from local files instead of Ecowitt cloud. Default is `offline`
-- `--initial` indicates that this is first run for the specific configuration
+- `--initial` indicates that this is first run for the specific configuration. If the run is initial the data is fetched for the past 90 days (maximum allowed by Ecowitt) otherwise the default value of last 6 hours is used
 
 Command line tool takes configuration from the `configuration.json` file (see [Configuration files](#configuration-files) for details). The content of conifguration file determines where output data is saved. 
 
