@@ -43,7 +43,7 @@ Ecowitt devices can provide sensor data using multiple units like Celsius and Fa
 - **Solar irradiance** luxes (14), foot candle (15), Watts per square meter (16) 
 
 #### Output channel configuration
-The output channel configuration defines how the device data will be written to the configured [output channels](output-channel). It has following attributes:
+The output channel configuration defines how the device data will be written to the configured [output channels](#output-channel). It has following attributes:
 - `ID` - which is unique ID of the output channel to be used for this device
 - `CustomChannelsNames` a list of key-values which map device channel names to a friendly / custom names. E.g. instead of using "indoor_ch1" as channel (sensor name), here we can map "indoor_ch1" to "Kitchen" to indicate that this is sensor measuring temperature in the kitchen
 - `TimestampFormat` this defines in what format the timestamp for data should be written. It can be either `UTC` which means that the timestamps will be written as UTC strings or `Timestamp` which means that timestamp will be written as Unix timestamps
