@@ -11,7 +11,7 @@ Command line tool accepts following arguments:
 
 Command line tool takes configuration from the `configuration.json` file (see [Configuration files](#configuration-files) for details). The content of configuration file determines where output data is saved. 
 
-Environmental variable `KV_NAME` must be set to the name of Azure Key Vault where API keys are stored.
+Environmental variable `KV_NAME` must be set to the name of Azure Key Vault where [API keys are stored](#initial-setup).
 
 ### Azure Function
 _TBA_
