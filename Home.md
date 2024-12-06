@@ -12,6 +12,7 @@ Command line tool accepts following arguments:
 Command line tool takes configuration from the `configuration.json` file (see [Configuration files](configuration-files) for details)
 
 ### Azure Function
+<span style="background-color: yellow;">TBD</span>
 
 ## Configuration files
 The configuration file is a JSON file having following structure:
