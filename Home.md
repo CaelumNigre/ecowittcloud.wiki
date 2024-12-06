@@ -9,7 +9,9 @@ Command line tool accepts following arguments:
 - `--mode modeName` selects the mode in which tool is run (either `online` or `offline`) offline mode means that data is read from local files instead of Ecowitt cloud. Default is `offline`
 - `--initial` indicates that this is first run for the specific configuration. If the run is initial the data is fetched for the past 90 days (maximum allowed by Ecowitt) otherwise the default value of last 6 hours is used
 
-Command line tool takes configuration from the `configuration.json` file (see [Configuration files](#configuration-files) for details). The content of conifguration file determines where output data is saved. 
+Command line tool takes configuration from the `configuration.json` file (see [Configuration files](#configuration-files) for details). The content of configuration file determines where output data is saved. 
+
+Environmental variable `KV_NAME` must be set to the name of Azure Key Vault where API keys are stored.
 
 ### Azure Function
 _TBA_
@@ -65,3 +67,9 @@ The blob output channel is writing data to a Blob in Azure Storage Account as in
 ## Sample Configuration
 
 ## Initial setup
+In order to use Ecowitt API user must generate his/her own set of API keys as described on [this page](https://doc.ecowitt.net/web/#/apiv3en?page_id=11)
+There is an API key and application key in such set. API key is identifying user account and application key identifying specific application (use case). If you already have generated API key it can be reused for this solution, but a separate application key should be created for using this 'ecowittcloud' tool. 
+
+The keys must be placed in Azure Key Vault as secrets named:
+- `api-key` for API key
+- `application-key` for application key
