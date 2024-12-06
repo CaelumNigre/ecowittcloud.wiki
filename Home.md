@@ -1,7 +1,7 @@
-1. [Usage](usage)
-1. [Configuration files](configuration-files)
-1. [Sample configuration](sample-configuration)
-1. [Initial setup](initial-setup)
+1. [Usage](#usage)
+1. [Configuration files](#configuration-files)
+1. [Sample configuration](#sample-configuration)
+1. [Initial setup](#initial-setup)
 
 ## Usage
 ### Command line tool
@@ -9,15 +9,15 @@ Command line tool accepts following arguments:
 - `--mode modeName` selects the mode in which tool is run (either `online` or `offline`) offline mode means that data is read from local files instead of Ecowitt cloud. Default is `offline`
 - `--initial` indicates that this is first run for the specific configuration
 
-Command line tool takes configuration from the `configuration.json` file (see [Configuration files](configuration-files) for details). The content of conifguration file determines where output data is saved. 
+Command line tool takes configuration from the `configuration.json` file (see [Configuration files](#configuration-files) for details). The content of conifguration file determines where output data is saved. 
 
 ### Azure Function
 _TBA_
 
 ## Configuration files
 The configuration file is a JSON file having following structure:
-- `Devices` this is an array of [devices](device-object) from which data will be collected
-- `Output Channels` this is an array of [output channels](output-channel) to which data will be written
+- `Devices` this is an array of [devices](#device-object) from which data will be collected
+- `Output Channels` this is an array of [output channels](#output-channel) to which data will be written
 
 ### Device object
 Device object represents Ecowitt physical devices - these are all-in-one devices with built-in sensors, or gateways which sent data on behalf of independent sensors connected to them. Each device object has following attributes:
@@ -57,10 +57,10 @@ Output channel is a storage to which data collected from device is written. The 
 - `URL` which is either a folder path where output files will be stored for `File` channel type or an URL to a container in Azure Storage Account where the blobs will be created.
 
 ### File output channel
-The file output channel is writing data to a local disk in CSV format. Data files are being created in the folder path defined in the configuration file (URL parameter) and are named using *channelName*_*YYYY* convention where _channelName_ is a name of [device channel](device-channel) and _YYYY_ is a calendar year of data (data for each year is stored in a separate file). In addition for each channel *channelName*_metadata file is created which keeps the metadata about device channel. 
+The file output channel is writing data to a local disk in CSV format. Data files are being created in the folder path defined in the configuration file (URL parameter) and are named using *channelName*_*YYYY* convention where _channelName_ is a name of [device channel](#device-channel) and _YYYY_ is a calendar year of data (data for each year is stored in a separate file). In addition for each channel *channelName*_metadata file is created which keeps the metadata about device channel. 
 
 ### Blob output channel
-The blob output channel is writing data to a Blob in Azure Storage Account as indicated in the URL set in the configuration file. Each [device channel](device-channel) is stored in a separate "folder" (denoted by _/channelName_ prefix in blob Name) and blob name is the same as calendar year of data. In addition metadata blob in the same "folder" keeps metadata about device channel.
+The blob output channel is writing data to a Blob in Azure Storage Account as indicated in the URL set in the configuration file. Each [device channel](#device-channel) is stored in a separate "folder" (denoted by _/channelName_ prefix in blob Name) and blob name is the same as calendar year of data. In addition metadata blob in the same "folder" keeps metadata about device channel.
 
 ## Sample Configuration
 
